@@ -18,7 +18,7 @@ The Polsby-Popper measure is a ratio of the area of the district to the area of 
 
 The formula for calculating the Polsby-Popper score is:
 
-![](http://www.sciweavers.org/tex2img.php?eq=4%20%5Cpi%20%20%5Ctimes%20%20%5Cfrac%7BA%7D%7B%20P%5E%7B2%7D%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
+![](https://github.com/cicero-data/compactness-stats/blob/master/img/polsby-popper-formula.png)
 
 where _A_ is the area of the district and _p_ is the perimeter of the district.
 
@@ -29,15 +29,15 @@ The Schwartzberg score is a ratio of the perimeter of the district to the circum
 
 To generate the Schwartzberg score, first the circumference of a circle with an equal area of the district must be calculated. To do so, use the formula:
 
-![Formula to generate circumference of a circle](http://www.sciweavers.org/tex2img.php?eq=r%3D%20%5Csqrt%7BA%2F%20%5Cpi%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+![Formula to generate circumference of a circle](https://github.com/cicero-data/compactness-stats/blob/master/img/schwartzberg-formula-1.png)
 
 where _A_ is the area of the district and _r_ is the radius. With the radius calculated, use the following formula to generate the circumference (perimeter):
 
-![C=2 \pi r](http://www.sciweavers.org/tex2img.php?eq=C%3D2%20%5Cpi%20r&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+![C=2 \pi r](https://github.com/cicero-data/compactness-stats/blob/master/img/schwartzberg-formula-2.png)
 
 Finally, generate the Schwartzberg score using the following ratio:
 
-![1/ \frac{P}{C}](http://www.sciweavers.org/tex2img.php?eq=1%2F%20%5Cfrac%7BP%7D%7BC%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+![1/ \frac{P}{C}](https://github.com/cicero-data/compactness-stats/blob/master/img/schwartzberg-formula-3.png?raw=true)
 
 where _P_ is the perimeter of the district and _C_ is the circumference (perimeter) of the circle with the same area. In this case, we have taken the inverse of the number so that it falls on a scale of 0 to 100.
 
@@ -54,7 +54,7 @@ To generate convex hull polgyons in PostGIS:
 
 With convex hull polygons generated, the ratio can be calculated using the formula:
 
-![\frac{A}{Area of Minimum Convex Polygon} ](http://www.sciweavers.org/tex2img.php?eq=%20%5Cfrac%7BA%7D%7BArea%20of%20Minimum%20Convex%20Polygon%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+![\frac{A}{Area of Minimum Convex Polygon} ](https://github.com/cicero-data/compactness-stats/blob/master/img/convexhull-formula.png)
 
 where _A_ is the area of the district.
 
@@ -69,7 +69,7 @@ For Reock calculations, first a minimum bounding circle must be generated for ea
 
 Once minimum bounding circles are generated, the ratio can be calculated. The Reock score is a measure of the ratio of the district to the area of the minimum bounding circle that encloses the district's geometry.
 
-![\frac{A}{Area of Minimum Bounding Circle}](http://www.sciweavers.org/tex2img.php?eq=%20%5Cfrac%7BA%7D%7BArea%20of%20Minimum%20Bounding%20Circle%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+![\frac{A}{Area of Minimum Bounding Circle}](https://github.com/cicero-data/compactness-stats/blob/master/img/reock-formula.png?raw=true)
 
 where _A_ is the area of the district.
 
