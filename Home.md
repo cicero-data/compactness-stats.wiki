@@ -16,10 +16,30 @@ To prepare the data for processing, all contiguous U.S. state legislative distri
 
 The Polsby-Popper measure is a ratio of the area of the district to the area of a circle whose circumference is equal to the perimeter of the district.
 
+The formula for calculating the Polsby-Popper score is:
+
+![](http://www.sciweavers.org/tex2img.php?eq=4%20%5Cpi%20%20%5Ctimes%20%20%5Cfrac%7BA%7D%7B%20P%5E%7B2%7D%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+
+where _A_ is the area of the district and _p_ is the perimeter of the district.
+
 ### Schwartzberg
 ![Schwartzberg](https://github.com/cicero-data/compactness-stats/blob/master/img/schwartzberg.png)
 
 The Schwartzberg score is a ratio of the perimeter of the district to the circumference of a circle whose area is equal to the area of the district.
+
+To generate the Schwartzberg score, first the circumference of a circle with an equal area of the district must be calculated. To do so, use the formula:
+
+![Formula to generate circumference of a circle](http://www.sciweavers.org/tex2img.php?eq=r%3D%20%5Csqrt%7BA%2F%20%5Cpi%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+
+where _A_ is the area of the district and _r_ is the radius. With the radius calculated, use the following formula to generate the circumference (perimeter):
+
+![C=2 \pi r](http://www.sciweavers.org/tex2img.php?eq=C%3D2%20%5Cpi%20r&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+
+Finally, generate the Schwartzberg score using the following ratio:
+
+![1/ \frac{P}{C}](http://www.sciweavers.org/tex2img.php?eq=1%2F%20%5Cfrac%7BP%7D%7BC%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+
+where _P_ is the perimeter of the district and _C_ is the circumference (perimeter) of the circle with the same area. In this case, we have taken the inverse of the number so that it falls on a scale of 0 to 100.
 
 ### Area/Convex Hull
 ![Area/Convex Hull](https://github.com/cicero-data/compactness-stats/blob/master/img/area-convex_hull.png)
@@ -32,7 +52,11 @@ To generate convex hull polgyons in PostGIS:
     SELECT gid, geoid, ST_ConvexHull(districts_table.geom) AS geom
     FROM districts_table;
 
-With convex hull polygons generated, the ratio can be calculated.
+With convex hull polygons generated, the ratio can be calculated using the formula:
+
+![\frac{A}{Area of Minimum Convex Polygon} ](http://www.sciweavers.org/tex2img.php?eq=%20%5Cfrac%7BA%7D%7BArea%20of%20Minimum%20Convex%20Polygon%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+
+where _A_ is the area of the district.
 
 ### Reock
 ![Reock](https://github.com/cicero-data/compactness-stats/blob/master/img/reock.png)
@@ -45,3 +69,10 @@ For Reock calculations, first a minimum bounding circle must be generated for ea
 
 Once minimum bounding circles are generated, the ratio can be calculated. The Reock score is a measure of the ratio of the district to the area of the minimum bounding circle that encloses the district's geometry.
 
+![\frac{A}{Area of Minimum Bounding Circle}](http://www.sciweavers.org/tex2img.php?eq=%20%5Cfrac%7BA%7D%7BArea%20of%20Minimum%20Bounding%20Circle%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+
+where _A_ is the area of the district.
+
+### Footnotes
+
+All scores were multiplied by 100 for readability.
