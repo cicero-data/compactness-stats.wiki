@@ -18,7 +18,7 @@ The Polsby-Popper measure is a ratio of the area of the district to the area of 
 
 The formula for calculating the Polsby-Popper score is:
 
-![](http://www.sciweavers.org/tex2img.php?eq=4%20%5Cpi%20%20%5Ctimes%20%20%5Cfrac%7BA%7D%7B%20P%5E%7B2%7D%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=)
+![](http://www.sciweavers.org/tex2img.php?eq=4%20%5Cpi%20%20%5Ctimes%20%20%5Cfrac%7BA%7D%7B%20P%5E%7B2%7D%20%7D%20&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
 
 where _A_ is the area of the district and _p_ is the perimeter of the district.
 
