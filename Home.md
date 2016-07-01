@@ -26,10 +26,15 @@ The Schwartzberg score is a ratio of the perimeter of the district to the circum
 
 The Area/Convex Hull score is a ratio of the area of the district to the area of the minimum convex polygon that can enclose the district's geometry.
 
+To generate convex hull polgyons in PostGIS:
+    CREATE TABLE convexhull_table AS
+    SELECT gid, geoid, ST_ConvexHull(districts_table.geom) AS geom
+    FROM districts_table;
+
 ### Reock
 ![Reock](https://github.com/cicero-data/compactness-stats/blob/master/img/reock.png)
 
-For Reock calculcations, first a minimum bounding circle must be generated for each district. Using Postgis:
+For Reock calculcations, first a minimum bounding circle must be generated for each district. Using PostGIS:
 
     CREATE TABLE mbc_table AS
     SELECT gid, geoid, ST_MinimumBoundingCircle(districts_table.geom) AS geom
