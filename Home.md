@@ -1,7 +1,7 @@
 # Azavea Compactness Stats
 Azavea has extensive experience calculating and analyzing legislative district compactness. Generally, we have used four common compactness metrics known as Polsby-Popper, Schwartzberg, Area/Convex Hull and Reock. You can find background information on these metrics and why they were chosen in our past [white papers](https://www.azavea.com/reports/redistricting-white-papers/) on the topic.
 
-Azavea calculated these four compactness measures for all 6,779 state legislative districts in the United States. This includes 1,954 State Upper districts and 4,825 SState Lower districts for 50 states, Washington D.C. and Puerto Rico.
+Azavea calculated these four compactness measures for all 6,779 state legislative districts in the United States. This includes 1,954 State Upper districts and 4,825 State Lower districts for 50 states, Washington D.C. and Puerto Rico.
 
 ## Data Sources
 Data on state legislative districts was obtained from the 2014 [U.S. Census Bureau Tiger Line](https://www.census.gov/geo/maps-data/data/tiger-line.html) shapefiles. This includes all up-to-date redistricted (from the 2010 Census) state legislative districts for the entire U.S. In addition to state legislative districts, the Census Bureau Tiger Line shapefiles include shapes that only exist for cartographic purposes, which were eliminated from the analysis.
@@ -76,3 +76,5 @@ where _A_ is the area of the district.
 ### Footnotes
 
 All scores were multiplied by 100 for readability.
+
+See our [blog post](https://www.azavea.com/blog/2016/07/11/measuring-district-compactness-postgis/) for more information on calculating the ratio scores in PostGIS.
